@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flock &amp; Will</title>
+<meta name="description" content="An agency experiment: steer a flock of birds, then decide how much of the flock’s will to override.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Young+Serif&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>Flock &amp; Will</h1>
+    <p class="sub">You can steer the flock. The flock decides how much to listen.</p>
+  </header>
+
+  <canvas id="sky" tabindex="0" aria-label="Flock simulation. Move the pointer or use arrow keys to lure the birds. Hold Space or press the mouse to scare them."></canvas>
+
+  <section class="panel" aria-label="Flock controls">
+    <label class="obey" for="obedience">
+      <span>Obedience: <output id="obeyOut">50%</output></span>
+      <input id="obedience" type="range" min="0" max="100" value="50">
+    </label>
+
+    <div class="share" aria-live="off">
+      <div class="row"><span>Your influence</span><b id="youPct">0%</b></div>
+      <div class="bar"><i id="youBar"></i></div>
+      <div class="row"><span>The flock’s own will</span><b id="flockPct">100%</b></div>
+      <div class="bar"><i id="flockBar"></i></div>
+    </div>
+
+    <div class="btns">
+      <button id="pauseBtn" type="button" aria-pressed="false">Pause (P)</button>
+      <button id="resetBtn" type="button">Reset (R)</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Controls</h2>
+    <ul>
+      <li><b>Mouse or touch:</b> move over the sky to lure the flock. Press and hold to scare it away.</li>
+      <li><b>Keyboard:</b> arrow keys move the lure, hold Space to scare, P pauses, R resets.</li>
+      <li><b>Obedience slider:</b> how strongly the flock follows you. Try 0%, then 100%.</li>
+      <li>The blue ring is where the flock wants to go on its own.</li>
+    </ul>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
